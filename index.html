@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left side (Profile) */
+    .left {
+      width: 30%;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .left img {
+      width: 400px;
+      height: 500px;
+      border-radius: 50%;
+      border: 5px solid #00d2ff;
+      box-shadow: 0px 0px 20px #00d2ff;
+      object-fit: cover;
+    }
+
+    /* Right side (Content) */
+    .right {
+      width: 70%;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #00d2ff;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #ddd;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      margin-bottom: 40px;
+    }
+
+    .buttons button {
+      background: transparent;
+      border: 2px solid #00d2ff;
+      color: #00d2ff;
+      padding: 10px 20px;
+      margin-right: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #00d2ff;
+      color: #000;
+      box-shadow: 0 0 10px #00d2ff;
+    }
+
+    /* Work samples */
+    .work-samples {
+      display: flex;
+      gap: 20px;
+    }
+
+    .sample {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      flex: 1;
+    }
+
+    .sample:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 80px;
+      padding: 40px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+    }
+
+    section h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #00d2ff;
+    }
+
+    /* Modal Gallery */
+    /* Modal Gallery */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  z-index: 1000;
+  overflow-y: auto;       /* ✅ Enables scrolling */
+  padding: 40px 20px;
+}
+
+.modal img {
+  width: 50%;             /* ✅ smaller width */
+  max-width: 600px;       /* ✅ never gets too big */
+  height: auto;           /* ✅ keeps aspect ratio */
+  margin: 15px 0;
+  border: 3px solid #00d2ff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #00d2ff;
+}
+.modal button {
+  background: #00d2ff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 20px 0;
+  box-shadow: 0 0 10px #00d2ff;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left -->
+    <div class="left">
+      <img src="picture.jpg" alt="Profile Picture">
+    </div>
+
+    <!-- Right -->
+    <div class="right">
+      <h1>MARK KENNETH C. LAROYA</h1>
+      <h2>Freelancer – Editing & Web Development | Computer Science Graduate</h2>
+
+      <div class="buttons">
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</button>
+        <button onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</button>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+      </div>
+
+      <h3>Work Samples</h3>
+      <div class="work-samples">
+        <div class="sample" onclick="openModal(1)">Student Performance Record</div>
+        <div class="sample" onclick="openModal(2)">Codex Math Game</div>
+        <div class="sample" onclick="openModal(3)">Project SIM</div>
+      </div>
+
+      <!-- Sections -->
+      <section id="about">
+        <h3>About Me</h3>
+        <p>I am a passionate freelancer who specializes in editing and web development. As a Computer Science graduate, I enjoy combining creativity with technical skills to deliver high-quality projects for my clients.</p>
+      </section>
+
+      <section id="skills">
+        <h3>Skills</h3>
+        <ul>
+          <li>Video & Photo Editing (Photoshop, Capcut, Picsart)</li>
+          <li>Web Development (HTML, CSS, JavaScript, PHP)</li>
+          <li>Database Management (MySQL, MariaDB)</li>
+          <li>UI/UX Design</li>
+          <li>Freelance Project Management</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h3>Contact</h3>
+        <p>Email: laroyamarkkenneth765@gmail.com</p>
+        <p>Phone: +63 9155110659/+63 9934713280</p>
+      
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="modal1">
+    <img src="spr.png">
+    <img src="1.png">
+    <img src="2.png">
+    <img src="3.png">
+    <img src="4.png">
+    <button onclick="closeModal(1)">Close</button>
+  </div>
+
+  <div class="modal" id="modal2">
+    <img src="c1.jpg">
+    <img src="c2.jpg">
+    <img src="c3.jpg">
+    <img src="c4.jpg">
+    <img src="c5.jpg">
+    <img src="c6.jpg">
+    <button onclick="closeModal(2)">Close</button>
+  </div>
+
+  <div class="modal" id="modal3">
+    <img src="s1.jpg">
+    <img src="s2.jpg">
+    <img src="s3.jpg">
+    <img src="s4.jpg">
+    <img src="s5.jpg">
+	<img src="s6.jpg">
+<img src="s7.jpg">
+    <button onclick="closeModal(3)">Close</button>
+  </div>
+
+  <script>
+    function openModal(n) {
+      document.getElementById("modal"+n).style.display = "flex";
+    }
+    function closeModal(n) {
+      document.getElementById("modal"+n).style.display = "none";
+    }
+  </script>
+</body>
+</html>
